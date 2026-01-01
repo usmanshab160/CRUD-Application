@@ -1,0 +1,70 @@
+<?php
+session_start(); // Start session
+
+// Initialize menu only once
+if(!isset($_SESSION['menu'])) {
+    $_SESSION['menu'] = ["Burger", "Pizza", "Pasta", "Fries"];
+}
+
+$message = "";
+
+if(isset($_POST['choice'])) {
+    $choice = $_POST['choice'];
+
+    // Show Menu
+    if($choice == 1) {
+        $message = implode("<br>", $_SESSION['menu']);
+    } 
+
+    // Add Item
+    elseif($choice == 2 && !empty($_POST['item'])) {
+        $_SESSION['menu'][] = $_POST['item'];
+        $message = $_POST['item'] . " added to the menu!";
+    }
+
+    // Remove Item
+    elseif($choice == 3 && !empty($_POST['remove_index'])) {
+        $index = intval($_POST['remove_index']) - 1; // Convert to 0-based
+        if(isset($_SESSION['menu'][$index])) {
+            $removed_item = $_SESSION['menu'][$index];
+            unset($_SESSION['menu'][$index]);
+            $_SESSION['menu'] = array_values($_SESSION['menu']); // Re-index
+            $message = "$removed_item removed from the menu!";
+        } else {
+            $message = "Invalid number!";
+        }
+    }
+
+    // Exit
+    elseif($choice == 4) {
+        $message = "Exiting menu. Refresh to start again.";
+        session_destroy(); // Clear session
+    }
+
+    else {
+        $message = "Invalid choice!";
+    }
+}
+?>
+
+<h2>Menu Options</h2>
+<form method="post">
+    <label>Choose option (1-Show, 2-Add, 3-Remove, 4-Exit):</label>
+    <input type="number" name="choice" required />
+
+    <br><br>
+    <label>Item to add (if choice=2):</label>
+    <input type="text" name="item" />
+
+    <br><br>
+    <label>Item number to remove (if choice=3):</label>
+    <input type="number" name="remove_index" />
+
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<h3>Result:</h3>
+<div>
+    <?php echo $message; ?>
+</div>

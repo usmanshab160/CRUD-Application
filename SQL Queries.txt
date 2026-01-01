@@ -1,0 +1,80 @@
+create database devsinc;
+USE devsinc;
+create table employee (id INT primary key, name VARCHAR (20), role varchar (30));
+INSERT INTO employee (id, name, role) VALUES (1, 'Usman', 'Developer');
+SELECT * FROM employee;
+INSERT INTO employee (id, name, role) VALUES (2, 'Ali', 'Marketer'), (3, 'Abdullah', 'Developer');
+SELECT * FROM employee;
+update employee set role = 'Senir Developer of Devsinc' where id = 1;
+SELECT * FROM employee;
+insert into employee (id, name, role) values (4, " ", "SEO Expert");
+SELECT name from employee where name IS NOT NULL;
+insert into employee (id, name, role) values (5, "Hammad", "SEO Expert");
+INSERT INTO employee (id, name, role) VALUES (6, 'Faisal', 'developer'), (7, 'Affan', 'developer');
+select * from employee where role = "developer" OR role = 'SEO Expert';
+select * from employee order by id desc;
+select * from employee order by id limit 3 offset 2;
+select MIN(id) AS largestID from employee;
+select MAX(id) As maximumVal from employee ;
+SELECT * FROM employee;
+select * from employee where name like "A_ ";
+Drop database devsinc;
+
+create database practise;
+Use practise;
+create table Customer (CustomerID INT primary key, CustomerName varchar (20), City varchar (20));
+Insert INTO Customer (CustomerID, CustomerName, City) Values (1, "Ali", "Lahore"), (2, "Ahmed", "Karachi"), (3, "Sara", "Lahore");
+select * FROM Customer;
+create table Orders (OrderID INT primary key, CustomerID INT, OrderDate varchar (20));
+Insert INTO Orders (OrderID, CustomerID, OrderDate) VALUES (101, 1, "2024-01-10"), (102, 2, "2024-01-12"), (103, 3, "2024-01-15");
+select * FROM Orders;
+create table OrderDetails (OrderDetailID INT primary key, OrderID INT, Product varchar (40));
+Insert INTO OrderDetails (OrderDetailID, OrderID, Product) VALUES (1, 101, "Laptop"), (2, 101, "Mouse"), (3, 102, "Mobile"), (4, 103, "Keyboard");
+select * FROM OrderDetails;
+select Orders.OrderID, Customer.CustomerName From Orders Inner Join Customer ON Orders.CustomerID = Customer.CustomerID;
+Select Orders.OrderID, Customer.CustomerName, Customer.City From Orders Inner Join Customer ON Customer.CustomerID = Orders.CustomerID;
+Select Orders.OrderID, OrderDetails.Product From Orders Inner Join OrderDetails ON Orders.OrderID = OrderDetails.OrderID;
+Select Customer.CustomerName, Orders.OrderID, OrderDetails.Product From Orders Inner Join Customer ON Customer.CustomerID = Orders.CustomerID Inner Join OrderDetails ON Orders.OrderID = OrderDetails.OrderID where Customer.CustomerName = 'Ali';
+Select Customer.CustomerName, Customer.City, Orders.OrderID, OrderDetails.Product From Orders Inner Join Customer ON Customer.CustomerID = Orders.CustomerID Inner Join OrderDetails ON Orders.OrderID = OrderDetails.OrderID where Customer.City = 'Karachi';
+-- Next Phase of Practice
+Insert INTO Customer (CustomerID, CustomerName, City) Values (4, "Usman", "Islamabad");
+Select * from Customer;
+Select Customer.CustomerName, Customer.City From Customer Left Join Orders ON Customer.CustomerID = Orders.CustomerID where Orders.OrderID IS NULL;
+SELECT Customer.CustomerName, Customer.City
+FROM Customer
+LEFT JOIN Orders
+ON Customer.CustomerID = Orders.CustomerID
+WHERE Orders.CustomerID IS NULL;
+SELECT * FROM Customer;
+SELECT * FROM Orders;
+INSERT INTO Orders (OrderID, CustomerID, OrderDate) VALUES (104, 10, '2024-01-20');
+Select Orders.OrderID From Orders Left Join Customer ON Customer.CustomerID = Orders.CustomerID where Customer.CustomerID IS Null;
+create database rough;
+use rough;
+create table Customers (CustomerID INT primary key, CustomerName varchar(30));
+Insert into Customers values (1, "Ali"), (2, "Sara"), (3, "Usman"), (4, "Ayesha");
+select * from Customers;
+create table Orders (OrderID INT primary key, CustomerID INT, Amount INT);
+Insert into Orders values (101, 1, 5000), (102, 2, 3000), (103, Null, 7000), (104, 5, 4500);
+select * from Orders;
+Select Customers.CustomerName, Orders.OrderID, Orders.Amount From Orders Right Join Customers on Orders.CustomerID = Customers.CustomerID union
+-- Select Customers.CustomerName, Orders.OrderID, Orders.Amount From Customers left join Orders on Customers.CustomerID = Orders.CustomerID;
+-- Select Customers.CustomerName, Orders.OrderID, Orders.Amount From Orders Full join Customers ON Customers.CustomerID = Orders.CustomerID;
+-- Select Orders.OrderID From Orders Left Join Customer ON Customer.CustomerID = Orders.CustomerID where Customer.CustomerID IS Null;
+Select Customers.CustomerName, Orders.OrderID, Orders.Amount From Customers Left Join Orders ON  Customers.CustomerID = Orders.CustomerID
+Union
+Select Customers.CustomerName, Orders.OrderID, Orders.Amount From Customers Right Join Orders ON Customers.CustomerID = Orders.CustomerID;
+
+Select Customers.CustomerName, Orders.OrderID From Customers Right Join Orders on Customers.CustomerID = Orders.CustomerID where Orders.CustomerID IS Null
+Union
+Select Customers.CustomerName, Orders.OrderID From Customers Left Join Orders on Customers.CustomerID = Orders.CustomerID where Orders.CustomerID IS Null;
+
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Customers
+LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
+WHERE Orders.CustomerID IS NULL
+UNION
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Orders
+LEFT JOIN Customers ON Customers.CustomerID = Orders.CustomerID
+WHERE Customers.CustomerID IS NULL;
